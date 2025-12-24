@@ -1,0 +1,644 @@
+/* =========================================
+   Winter Night Card - Styles
+   ========================================= */
+
+/* === CSS Variables === */
+:root {
+    --midnight-blue: #0b1938;
+    --steel-silver: #c9d6df;
+    --soft-gold: #D4AF37;
+    --warm-amber: #FFD8A6;
+    --text-light: #F5F7FA;
+    --text-subtle: rgba(245, 247, 250, 0.8);
+    
+    /* Spacing */
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 1.5rem;
+    --spacing-lg: 2.5rem;
+    --spacing-xl: 4rem;
+    
+    /* Typography */
+    --font-display: 'Playfair Display', serif;
+    --font-body: 'Inter', sans-serif;
+}
+
+/* === Reset & Base === */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--text-light);
+    background: linear-gradient(
+        to bottom,
+        var(--midnight-blue) 0%,
+        #1a2847 40%,
+        #2d3e5f 70%,
+        var(--steel-silver) 100%
+    );
+    background-attachment: fixed;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-smooth: always;
+}
+
+/* === Canvas Snowfall === */
+#snow {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* === Lights Overlay === */
+.lights-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2;
+    opacity: 0;
+    transition: opacity 800ms ease-in-out;
+}
+
+.lights-overlay.visible {
+    opacity: 1;
+}
+
+.light-blob {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        var(--warm-amber) 0%,
+        var(--soft-gold) 30%,
+        transparent 70%
+    );
+    filter: blur(18px);
+    animation: twinkle 3s ease-in-out infinite;
+}
+
+.light-blob-1 {
+    width: 200px;
+    height: 200px;
+    top: 15%;
+    left: 20%;
+    opacity: 0.18;
+    animation-delay: 0s;
+}
+
+.light-blob-2 {
+    width: 150px;
+    height: 150px;
+    top: 60%;
+    right: 15%;
+    opacity: 0.22;
+    animation-delay: 1s;
+}
+
+.light-blob-3 {
+    width: 180px;
+    height: 180px;
+    bottom: 20%;
+    left: 30%;
+    opacity: 0.15;
+    animation-delay: 2s;
+}
+
+.light-blob-4 {
+    width: 120px;
+    height: 120px;
+    top: 40%;
+    right: 25%;
+    opacity: 0.2;
+    animation-delay: 1.5s;
+}
+
+.light-blob-5 {
+    width: 160px;
+    height: 160px;
+    top: 25%;
+    left: 50%;
+    opacity: 0.16;
+    animation-delay: 0.5s;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: inherit; transform: scale(1); }
+    50% { opacity: calc(var(--opacity, 0.2) * 0.7); transform: scale(0.95); }
+}
+
+/* === Main Card Container === */
+.card-container {
+    position: relative;
+    z-index: 10;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-md);
+}
+
+.winter-card {
+    max-width: 780px;
+    width: 100%;
+    padding: var(--spacing-xl) var(--spacing-lg);
+    text-align: center;
+    background: rgba(11, 25, 56, 0.2);
+    backdrop-filter: blur(10px);
+    border-radius: 8px;
+    border: 1px solid rgba(201, 214, 223, 0.1);
+    cursor: pointer;
+    transition: background 500ms ease, border-color 500ms ease, transform 500ms ease;
+    outline: none;
+    position: relative;
+    min-height: 208px;
+    overflow: visible;
+}
+
+.winter-card:hover {
+    background: rgba(11, 25, 56, 0.3);
+    border-color: rgba(201, 214, 223, 0.2);
+    transform: translateY(-2px);
+}
+
+.winter-card:focus {
+    border-color: var(--soft-gold);
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+}
+
+/* === Card Cover (Initial State) === */
+.card-cover {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 400px;
+    padding: var(--spacing-xl);
+    opacity: 1;
+    transition: opacity 800ms ease, transform 800ms ease;
+    position: absolute;
+    inset: 0;
+}
+
+.card-cover.hidden {
+    opacity: 0;
+    transform: scale(0.98) rotateX(5deg);
+    pointer-events: none;
+}
+
+/* Decorative borders */
+.cover-border-top,
+.cover-border-bottom {
+    position: absolute;
+    left: var(--spacing-lg);
+    right: var(--spacing-lg);
+    height: 1px;
+    background: linear-gradient(
+        to right,
+        transparent,
+        var(--soft-gold) 20%,
+        var(--soft-gold) 80%,
+        transparent
+    );
+    opacity: 0.4;
+}
+
+.cover-border-top {
+    top: var(--spacing-lg);
+}
+
+.cover-border-bottom {
+    bottom: var(--spacing-lg);
+}
+
+/* Ornament lines */
+.cover-ornament-line {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    margin: var(--spacing-md) 0;
+    opacity: 0.7;
+}
+
+.cover-ornament-line.bottom {
+    margin-top: auto;
+}
+
+.ornament-dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--soft-gold);
+    opacity: 0.6;
+}
+
+.ornament-star {
+    font-size: 1rem;
+    color: var(--soft-gold);
+    animation: twinkle-star 2s ease-in-out infinite;
+}
+
+@keyframes twinkle-star {
+    0%, 100% { opacity: 0.6; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.2); }
+}
+
+/* Large snowflake */
+.cover-snowflake {
+    font-size: 4rem;
+    opacity: 0.3;
+    margin-bottom: var(--spacing-md);
+    animation: rotate-float 8s ease-in-out infinite;
+    color: var(--steel-silver);
+}
+
+@keyframes rotate-float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    25% { transform: translateY(-8px) rotate(90deg); }
+    50% { transform: translateY(0) rotate(180deg); }
+    75% { transform: translateY(-8px) rotate(270deg); }
+}
+
+/* Cover title */
+.cover-title {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 8vw, 4.5rem);
+    font-weight: 600;
+    margin: 0;
+    color: var(--text-light);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-shadow: 0 2px 20px rgba(212, 175, 55, 0.3);
+    line-height: 1;
+}
+
+.cover-year {
+    font-family: var(--font-body);
+    font-size: clamp(1.5rem, 4vw, 2rem);
+    font-weight: 300;
+    letter-spacing: 0.3em;
+    color: var(--soft-gold);
+    margin-top: var(--spacing-xs);
+    opacity: 0.8;
+}
+
+/* Divider */
+.cover-divider {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    margin: var(--spacing-lg) 0;
+    width: 100%;
+    max-width: 300px;
+}
+
+.divider-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(
+        to right,
+        transparent,
+        rgba(201, 214, 223, 0.4),
+        transparent
+    );
+}
+
+.divider-ornament {
+    font-size: 1.25rem;
+    color: var(--soft-gold);
+    opacity: 0.7;
+    animation: pulse-glow 2s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+    0%, 100% { opacity: 0.5; text-shadow: 0 0 10px rgba(212, 175, 55, 0.3); }
+    50% { opacity: 1; text-shadow: 0 0 20px rgba(212, 175, 55, 0.6); }
+}
+
+/* Cover subtitle */
+.cover-subtitle {
+    font-family: var(--font-body);
+    font-size: clamp(1rem, 2.5vw, 1.25rem);
+    color: var(--text-light);
+    font-weight: 300;
+    letter-spacing: 0.1em;
+    margin: var(--spacing-md) 0;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    animation: fade-pulse 3s ease-in-out infinite;
+}
+
+@keyframes fade-pulse {
+    0%, 100% { opacity: 0.6; transform: translateY(0); }
+    50% { opacity: 1; transform: translateY(-2px); }
+}
+
+.subtitle-icon {
+    font-size: 0.75rem;
+    color: var(--soft-gold);
+    opacity: 0.6;
+    animation: sparkle 2s ease-in-out infinite;
+}
+
+.subtitle-icon:last-child {
+    animation-delay: 1s;
+}
+
+@keyframes sparkle {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+}
+
+/* === Card Content (Hidden Initially) === */
+.card-content {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 800ms ease 300ms, transform 800ms ease 300ms;
+    pointer-events: none;
+    position: relative;
+    width: 100%;
+    max-height: none;
+    overflow: visible;
+    padding: var(--spacing-lg) 0;
+}
+
+.card-content.visible {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+.scroll-container {
+    display: none;
+}
+
+/* Hide scrollbar but keep functionality */
+.scroll-container::-webkit-scrollbar {
+    width: 0;
+    display: none;
+}
+
+.scroll-container {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.scroll-spacer-top {
+    height: 0;
+}
+
+.scroll-spacer-bottom {
+    height: 0;
+}
+
+.winter-card.opened {
+    cursor: default;
+}
+
+.winter-card.opened:hover {
+    transform: none;
+}
+
+/* === Typography === */
+.card-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    margin-bottom: var(--spacing-lg);
+    color: var(--text-light);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+
+.card-body {
+    margin: var(--spacing-lg) 0;
+}
+
+.greeting-line {
+    font-family: var(--font-body);
+    font-size: clamp(1.125rem, 2.5vw, 1.25rem);
+    font-weight: 300;
+    line-height: 1.8;
+    color: var(--text-light);
+    margin: var(--spacing-sm) 0;
+    padding: 0.25rem 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+
+.signature {
+    font-family: var(--font-display);
+    font-size: clamp(1rem, 2vw, 1.125rem);
+    font-style: italic;
+    font-weight: 400;
+    color: var(--text-subtle);
+    margin-top: var(--spacing-lg);
+}
+
+.date {
+    font-family: var(--font-body);
+    font-size: clamp(0.875rem, 1.8vw, 1rem);
+    color: var(--text-subtle);
+    margin-top: var(--spacing-sm);
+    opacity: 0.7;
+}
+
+.spacing-top {
+    margin-top: var(--spacing-md) !important;
+}
+
+/* === Scroll Reveal Animation === */
+
+.reveal-line {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 1100ms cubic-bezier(0.4, 0, 0.2, 1),
+                transform 1100ms cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: opacity, transform;
+}
+
+.reveal-line.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@keyframes gentle-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-3px); }
+}
+
+/* === Music Player === */
+.music-player {
+    position: fixed;
+    bottom: var(--spacing-lg);
+    right: var(--spacing-lg);
+    z-index: 100;
+}
+
+.music-toggle {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: rgba(11, 25, 56, 0.4);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(201, 214, 223, 0.2);
+    color: var(--text-light);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 300ms ease;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+.music-toggle:hover {
+    background: rgba(11, 25, 56, 0.6);
+    border-color: var(--soft-gold);
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+.music-toggle:active {
+    transform: scale(0.95);
+}
+
+.music-toggle.playing {
+    background: rgba(212, 175, 55, 0.15);
+    border-color: var(--soft-gold);
+}
+
+.music-toggle.playing .music-icon {
+    display: none;
+}
+
+.music-toggle.playing .music-icon-muted {
+    display: block !important;
+}
+
+.music-icon,
+.music-icon-muted {
+    width: 24px;
+    height: 24px;
+    transition: transform 300ms ease;
+}
+
+.music-toggle:hover .music-icon,
+.music-toggle:hover .music-icon-muted {
+    transform: scale(1.1);
+}
+
+/* === Responsive Design === */
+@media (max-width: 768px) {
+    .winter-card {
+        padding: var(--spacing-lg) var(--spacing-md);
+    }
+    
+    .card-title {
+        margin-bottom: var(--spacing-md);
+    }
+    
+    .light-blob {
+        filter: blur(14px);
+    }
+    
+    .music-player {
+        bottom: var(--spacing-md);
+        right: var(--spacing-md);
+    }
+    
+    .music-toggle {
+        width: 48px;
+        height: 48px;
+    }
+    
+    .cover-snowflake {
+        font-size: 3rem;
+    }
+    
+    .cover-title {
+        font-size: clamp(2.5rem, 10vw, 3rem);
+    }
+    
+    .cover-border-top,
+    .cover-border-bottom {
+        left: var(--spacing-md);
+        right: var(--spacing-md);
+    }
+}
+
+@media (max-width: 480px) {
+    .winter-card {
+        padding: var(--spacing-md) var(--spacing-sm);
+    }
+    
+    .card-container {
+        padding: var(--spacing-sm);
+    }
+}
+
+/* === Reduced Motion === */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+    
+    .reveal-line {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    
+    #snow {
+        display: none;
+    }
+    
+    .light-blob {
+        animation: none;
+    }
+}
+
+/* === Print Styles === */
+@media print {
+    #snow,
+    .lights-overlay,
+    .hint {
+        display: none;
+    }
+    
+    body {
+        background: white;
+        color: black;
+    }
+    
+    .winter-card {
+        background: none;
+        border: 2px solid #333;
+    }
+}

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Một tấm thiệp Giáng sinh ấm áp và yên bình">
+    <title>Winter Night Card</title>
+    
+    <!-- Preconnect to Google Fonts for performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Canvas for snowfall effect -->
+    <canvas id="snow" aria-hidden="true"></canvas>
+    
+    <!-- Warm lights overlay (activated on click) -->
+    <div id="lights-overlay" class="lights-overlay" aria-hidden="true">
+        <div class="light-blob light-blob-1"></div>
+        <div class="light-blob light-blob-2"></div>
+        <div class="light-blob light-blob-3"></div>
+        <div class="light-blob light-blob-4"></div>
+        <div class="light-blob light-blob-5"></div>
+    </div>
+    
+    <!-- Music player -->
+    <div id="music-player" class="music-player" aria-label="Trình phát nhạc nền">
+        <button id="music-toggle" class="music-toggle" aria-label="Bật/tắt nhạc nền" title="Nhạc nền">
+            <svg class="music-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 18V5l12-2v13"></path>
+                <circle cx="6" cy="18" r="3"></circle>
+                <circle cx="18" cy="16" r="3"></circle>
+            </svg>
+            <svg class="music-icon-muted" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none;">
+                <path d="M9 18V5l12-2v13"></path>
+                <circle cx="6" cy="18" r="3"></circle>
+                <circle cx="18" cy="16" r="3"></circle>
+                <line x1="1" y1="1" x2="23" y2="23"></line>
+            </svg>
+        </button>
+        <iframe 
+            id="youtube-player"
+            width="0" 
+            height="0" 
+            src="https://www.youtube.com/embed/aAkMkVFwAoo?enablejsapi=1&loop=1&playlist=aAkMkVFwAoo&mute=1&autoplay=1" 
+            frameborder="0" 
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+            allowfullscreen
+            style="display:none;"
+        ></iframe>
+    </div>
+    
+    <!-- Main card content -->
+    <main class="card-container">
+        <article 
+            id="winter-card" 
+            class="winter-card" 
+            tabindex="0"
+            role="button"
+            aria-label="Nhấn để mở thiệp Giáng sinh"
+        >
+            <!-- Card cover (shown initially) -->
+            <div class="card-cover" id="card-cover">
+                <div class="cover-border-top"></div>
+                <div class="cover-ornament-line">
+                    <span class="ornament-dot"></span>
+                    <span class="ornament-star">✦</span>
+                    <span class="ornament-dot"></span>
+                </div>
+                
+                <div class="cover-snowflake large">❄</div>
+                
+                <h2 class="cover-title">Christmas</h2>
+                <div class="cover-year">2025</div>
+                
+                <div class="cover-divider">
+                    <span class="divider-line"></span>
+                    <span class="divider-ornament">✦</span>
+                    <span class="divider-line"></span>
+                </div>
+                
+                <p class="cover-subtitle">
+                    <span class="subtitle-icon">✧</span>
+                    Click to open
+                    <span class="subtitle-icon">✧</span>
+                </p>
+                
+                <div class="cover-ornament-line bottom">
+                    <span class="ornament-dot"></span>
+                    <span class="ornament-star">✦</span>
+                    <span class="ornament-dot"></span>
+                </div>
+                <div class="cover-border-bottom"></div>
+            </div>
+            
+            <!-- Card content with greeting -->
+            <div class="card-content" id="card-content">
+                <header class="card-header">
+                    <h1 class="card-title reveal-line">Merry Christmas</h1>
+                </header>
+
+                <div class="card-body">
+                    <p class="greeting-line reveal-line">As winter days arrive, soft snow gently falls,</p>
+                    <p class="greeting-line reveal-line">May you feel the warmth rising from your own heart,</p>
+                    <p class="greeting-line reveal-line">Joy unfolding in every small moment,</p>
+                    <p class="greeting-line reveal-line">And peace dwelling within the simplest things.</p>
+                    <p class="greeting-line reveal-line spacing-top">This Christmas season, may all that is good</p>
+                    <p class="greeting-line reveal-line">Come to you — not only today,</p>
+                    <p class="greeting-line reveal-line">But continue to shine through all the days ahead.</p>
+                </div>
+
+                <footer class="card-footer">
+                    <p class="signature reveal-line">With love and blessings</p>
+                    <p class="date reveal-line">Christmas 2025</p>
+                </footer>
+            </div>
+        </article>
+    </main>
+    
+    <!-- Scripts -->
+    <script src="snow.js"></script>
+    <script src="ui.js"></script>
+    <script src="music.js"></script>
+</body>
+</html>
